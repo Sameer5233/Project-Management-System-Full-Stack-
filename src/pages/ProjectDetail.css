@@ -1,0 +1,616 @@
+/* =========================
+   TASK PAGE
+========================= */
+.task-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+/* =========================
+   FIXED FORM
+========================= */
+.task-form {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+
+  animation: formDrop 0.6s ease-out;
+}
+
+.task-form input,
+.task-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task-form input:focus,
+.task-form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+.task-form button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.35);
+}
+
+/* =========================
+   FIXED BOARD
+========================= */
+.task-board {
+  position: fixed;
+  top: 320px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: calc(100vh - 340px);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 20px;
+
+  animation: boardFade 0.6s ease;
+}
+
+/* =========================
+   COLUMN
+========================= */
+.task-column {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  animation: columnFade 0.7s ease;
+}
+
+.task-column h3 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #374151;
+  flex-shrink: 0;
+}
+
+/* =========================
+   SCROLLABLE TASK LIST
+========================= */
+.task-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Custom scrollbar */
+.task-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+.task-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   TASK CARD
+========================= */
+.task-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.15);
+}
+
+.task-card h4 {
+  margin-bottom: 6px;
+}
+
+.task-card p {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.task-card select {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task-card select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.25);
+}
+
+/* =========================
+   ACTIONS
+========================= */
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.task-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.edit-btn {
+  background: #e0e7ff;
+}
+
+.delete-btn {
+  background: #fee2e2;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+@keyframes formDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes boardFade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes columnFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .task-board {
+    grid-template-columns: 1fr;
+    height: calc(100vh - 360px);
+  }
+}
+
+@media (max-width: 600px) {
+  .task-form {
+    width: calc(100% - 20px);
+  }
+
+  .task-board {
+    padding: 0 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   VIEW TOGGLE
+   (RIGHT SIDE – BELOW LOGOUT)
+========================= */
+.view-toggle {
+  position: fixed;
+  top: 72px;            /* below navbar + logout */
+  right: 24px;          /* right corner */
+  display: flex;
+  gap: 10px;
+  z-index: 300;
+}
+
+.view-toggle button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: #e5e7eb;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.view-toggle button:hover {
+  transform: translateY(-1px);
+}
+
+.view-toggle .active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(118, 75, 162, 0.35);
+}
+
+/* =========================
+   TASK LIST VIEW (CONTAINER)
+========================= */
+.task-list-view {
+  position: fixed;
+  top: 320px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 1200px;
+  height: calc(100vh - 340px);
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 22px;
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+
+  /* KEY CHANGE */
+  display: flex;
+  flex-direction: column;
+
+  animation: boardFade 0.6s ease;
+}
+
+/* =========================
+   FILTER (FIXED)
+========================= */
+.task-list-view select {
+  padding: 6px 12px;          /* ⬅ smaller */
+  border-radius: 6px;         /* ⬅ slightly tighter */
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  font-weight: 600;
+  font-size: 0.8rem;          /* ⬅ smaller text */
+  margin-bottom: 14px;        /* ⬅ less space */
+  outline: none;
+  width: fit-content;         /* ⬅ prevents full-width */
+}
+
+.task-list-view select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.25);
+}
+
+/* =========================
+   TABLE (HEADER FIXED)
+========================= */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.task-table thead {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  z-index: 5;
+}
+
+.task-table th,
+.task-table td {
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.task-table th {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* =========================
+   SCROLL AREA (ONLY ROWS)
+========================= */
+.task-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Custom scrollbar */
+.task-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.task-table-wrapper::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+.task-table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   ROWS
+========================= */
+.task-table-wrapper tbody tr {
+  background: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.task-table-wrapper tbody tr:hover {
+  background: #f1f5ff;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   STATUS COLUMN
+========================= */
+.task-table td:nth-child(3) {
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #374151;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+.task-table button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-table button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.task-table button:first-child {
+  background: #e0e7ff;
+}
+
+.task-table button:last-child {
+  background: #fee2e2;
+}
+
+/* =========================
+   PAGINATION (FIXED)
+========================= */
+.pagination {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: #e5e7eb;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 600;
+  color: #374151;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .task-table th:nth-child(2),
+  .task-table td:nth-child(2) {
+    display: none;
+  }
+}
+
+
+
+
+
+
+
+
+/* =========================
+   TABLE (HEADER FIXED)
+========================= */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.task-table thead {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  z-index: 5;
+}
+
+.task-table th,
+.task-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+/* =========================
+   CENTER HEADERS
+========================= */
+.task-table th {
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+/* =========================
+   CENTER ROW DATA
+========================= */
+.task-table td {
+  text-align: center;
+}
+
+/* =========================
+   SCROLL AREA (ONLY ROWS)
+========================= */
+.task-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* =========================
+   ROWS
+========================= */
+.task-table-wrapper tbody tr {
+  background: rgba(255, 255, 255, 0.75);
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.task-table-wrapper tbody tr:hover {
+  background: #f1f5ff;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   STATUS COLUMN
+========================= */
+.task-table td:nth-child(3) {
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #374151;
+}
+
+/* =========================
+   ACTION BUTTONS (PROPER FIX)
+========================= */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.action-buttons button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-buttons button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.action-buttons button:first-child {
+  background: #e0e7ff;
+}
+
+.action-buttons button:last-child {
+  background: #fee2e2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .task-table th:nth-child(2),
+  .task-table td:nth-child(2) {
+    display: none;
+  }
+}
+
+
+

@@ -1,0 +1,250 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   DASHBOARD WRAPPER
+========================= */
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f3, #d9e4f5);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  /* prevent page scroll */
+  overflow: hidden;
+}
+
+/* =========================
+   FIXED PROJECT FORM
+========================= */
+.project-form {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  z-index: 100;
+  animation: formDrop 0.6s ease-out;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+.project-form input,
+.project-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-form input:focus,
+.project-form textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25);
+}
+
+.project-form textarea {
+  resize: none;
+}
+
+/* =========================
+   FORM BUTTON
+========================= */
+.project-form button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(118, 75, 162, 0.35);
+}
+
+/* =========================
+   PROJECT LIST (COLUMN STYLE BACKGROUND + SCROLL)
+========================= */
+.project-list {
+  position: fixed;
+  top: 320px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: 1200px;
+  height: calc(100vh - 340px);
+
+  /* 🔥 SAME AS TASK COLUMN BACKGROUND */
+  background: #f4f6f8;
+  border-radius: 16px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-content: start; /* 🔑 keeps single project aligned like multiple */
+  gap: 22px;
+
+  padding: 22px;
+
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   CUSTOM SCROLLBAR
+========================= */
+.project-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.project-list::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+.project-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   PROJECT CARD
+========================= */
+.project-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  animation: cardFadeUp 0.4s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+}
+
+.project-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.project-card h4:hover {
+  color: #667eea;
+}
+
+.project-desc {
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+/* =========================
+   PROJECT ACTIONS
+========================= */
+.project-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.project-actions button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.project-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.project-actions .edit-btn {
+  background: #e0e7ff;
+}
+
+.project-actions .edit-btn:hover {
+  background: #c7d2fe;
+}
+
+.project-actions .delete-btn {
+  background: #fee2e2;
+}
+
+.project-actions .delete-btn:hover {
+  background: #fecaca;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+@keyframes formDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .project-list {
+    grid-template-columns: 1fr;
+    height: calc(100vh - 360px);
+  }
+}
+
+@media (max-width: 600px) {
+  .project-form {
+    width: calc(100% - 24px);
+    top: 65px;
+  }
+
+  .project-list {
+    top: 340px;
+    height: calc(100vh - 360px);
+    padding: 16px;
+  }
+}
+
+
+
+
+
